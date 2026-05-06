@@ -1,0 +1,74 @@
+name: app-inventario
+
+services:
+  eureka-server:
+    build: ./backend/eureka-server
+    image: app-inventario/eureka-server:1.0.0
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    networks:
+      - inventario-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8761/actuator/health || exit 0"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  ms-buscador:
+    build: ./backend/ms-buscador
+    image: app-inventario/ms-buscador:1.0.0
+    container_name: ms-buscador
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      eureka-server:
+        condition: service_started
+    networks:
+      - inventario-net
+    restart: on-failure
+
+  ms-operador:
+    build: ./backend/ms-operador
+    image: app-inventario/ms-operador:1.0.0
+    container_name: ms-operador
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      eureka-server:
+        condition: service_started
+      ms-buscador:
+        condition: service_started
+    networks:
+      - inventario-net
+    restart: on-failure
+
+  zuul-gateway:
+    build: ./backend/zuul-gateway
+    image: app-inventario/zuul-gateway:1.0.0
+    container_name: zuul-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      eureka-server:
+        condition: service_started
+      ms-buscador:
+        condition: service_started
+      ms-operador:
+        condition: service_started
+    networks:
+      - inventario-net
+    restart: on-failure
+
+networks:
+  inventario-net:
+    driver: bridge
