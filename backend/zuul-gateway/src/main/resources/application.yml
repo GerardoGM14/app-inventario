@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: zuul-gateway
+  main:
+    allow-bean-definition-overriding: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+zuul:
+  ignored-services: '*'
+  routes:
+    buscador:
+      path: /api/buscador/**
+      service-id: ms-buscador
+      strip-prefix: false
+    operador:
+      path: /api/operador/**
+      service-id: ms-operador
+      strip-prefix: false
+
+ribbon:
+  ConnectTimeout: 3000
+  ReadTimeout: 30000
+  eureka:
+    enabled: true
