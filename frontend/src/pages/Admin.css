@@ -1,0 +1,83 @@
+.admin { display: flex; flex-direction: column; gap: var(--space-5); }
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+.admin-header-text { display: flex; flex-direction: column; gap: var(--space-1); }
+.admin-header-text h2 { font-size: var(--text-lg); font-weight: var(--weight-semibold); }
+.admin-header-text p { font-size: var(--text-sm); max-width: 60ch; }
+
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.admin-count { font-size: var(--text-sm); white-space: nowrap; }
+
+.admin-table { overflow: hidden; }
+
+.admin-row {
+  display: grid;
+  grid-template-columns: 110px 2fr 1.4fr 1fr 1.2fr 90px;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+.admin-row:last-child { border-bottom: none; }
+
+.admin-head {
+  background: var(--color-bg);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+}
+
+.admin-prod { display: flex; flex-direction: column; gap: 2px; }
+.admin-prod strong { font-weight: var(--weight-medium); }
+.admin-prod .muted { font-size: var(--text-xs); }
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  justify-content: flex-end;
+}
+
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  color: var(--color-text-muted);
+  transition: background var(--transition-fast), color var(--transition-fast);
+  border: 1px solid transparent;
+}
+.icon-btn:hover {
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+.icon-btn-danger:hover {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  border-color: #fecaca;
+}
+
+.admin-empty { padding: var(--space-8); text-align: center; font-size: var(--text-sm); }
+
+@media (max-width: 1100px) {
+  .admin-row { grid-template-columns: 1fr; gap: var(--space-2); }
+  .admin-head { display: none; }
+}

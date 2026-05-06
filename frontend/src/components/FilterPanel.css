@@ -1,0 +1,37 @@
+.filter-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: var(--space-4);
+  align-items: end;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-5);
+}
+
+.filter-group { display: flex; flex-direction: column; }
+
+.filter-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  user-select: none;
+  cursor: pointer;
+}
+
+.filter-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-sidebar);
+  cursor: pointer;
+}
+
+.filter-clear { white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .filter-panel { grid-template-columns: 1fr; }
+}

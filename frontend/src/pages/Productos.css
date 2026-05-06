@@ -1,0 +1,14 @@
+.productos-page { display: flex; flex-direction: column; }
+
+.productos-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.productos-count {
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
